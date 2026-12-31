@@ -8,139 +8,225 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Mira Shop</title>
 
 <style>
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
+body{
 
-  margin: 0;
+margin:0;
 
-  font-family: Arial, sans-serif;
+font-family:Arial,sans-serif;
 
-  background: #f4f5f8;
+background:#0b1120;
 
-  color: #222;
+color:#f8fafc;
 
-}
-
-header {
-
-  background: #172554;
-
-  color: white;
-
-  padding: 24px 15px;
-
-  text-align: center;
+padding-bottom:85px;
 
 }
 
-header h1 { margin: 0; }
+header{
 
-.container {
+background:#172554;
 
-  max-width: 650px;
+padding:24px 15px;
 
-  margin: 25px auto;
-
-  padding: 20px;
+text-align:center;
 
 }
 
-.form {
+header h1{
 
-  background: white;
+margin:0;
 
-  padding: 20px;
+font-size:28px;
 
-  border-radius: 12px;
-
-}
-
-input, textarea, button {
-
-  width: 100%;
-
-  padding: 13px;
-
-  margin: 9px 0;
-
-  border: 1px solid #ccc;
-
-  border-radius: 7px;
-
-  font-size: 16px;
+letter-spacing:2px;
 
 }
 
-textarea { min-height: 100px; }
+header p{color:#bfdbfe}
 
-button {
+main{
 
-  background: #172554;
+max-width:650px;
 
-  color: white;
+margin:auto;
 
-  border: none;
-
-  font-weight: bold;
+padding:18px;
 
 }
 
-button:disabled { opacity: .6; }
+section{display:none}
 
-#preview {
+section.active{display:block}
 
-  max-width: 100%;
+.card,.form{
 
-  max-height: 220px;
+background:#17243b;
 
-  display: none;
+padding:18px;
 
-  margin: 10px auto;
+border-radius:14px;
 
-}
+margin:15px 0;
 
-.product {
-
-  background: white;
-
-  margin-top: 15px;
-
-  padding: 15px;
-
-  border-radius: 10px;
+border:1px solid #263b5c;
 
 }
 
-.product img {
+input,textarea{
 
-  width: 100%;
+width:100%;
 
-  max-height: 250px;
+padding:14px;
 
-  object-fit: contain;
+margin:9px 0;
+
+background:#0f1b30;
+
+color:white;
+
+border:1px solid #334766;
+
+border-radius:8px;
+
+font-size:16px;
 
 }
 
-.contact {
+input::placeholder,textarea::placeholder{
 
-  display: inline-block;
+color:#94a3b8;
 
-  background: #15803d;
+}
 
-  color: white;
+textarea{min-height:100px}
 
-  text-decoration: none;
+button{
 
-  padding: 10px;
+cursor:pointer;
 
-  border-radius: 6px;
+}
+
+.action{
+
+width:100%;
+
+padding:14px;
+
+background:#2563eb;
+
+color:white;
+
+border:0;
+
+border-radius:8px;
+
+font-weight:bold;
+
+font-size:16px;
+
+margin-top:10px;
+
+}
+
+.product img{
+
+width:100%;
+
+max-height:250px;
+
+object-fit:contain;
+
+border-radius:8px;
+
+}
+
+.price{
+
+color:#60a5fa;
+
+font-weight:bold;
+
+font-size:19px;
+
+}
+
+.contact{
+
+display:inline-block;
+
+background:#15803d;
+
+color:white;
+
+padding:11px;
+
+border-radius:7px;
+
+text-decoration:none;
+
+margin-top:10px;
+
+}
+
+nav{
+
+position:fixed;
+
+bottom:0;
+
+left:0;
+
+right:0;
+
+background:#111c30;
+
+border-top:1px solid #334766;
+
+display:flex;
+
+justify-content:space-around;
+
+padding:10px 0;
+
+}
+
+nav button{
+
+background:transparent;
+
+border:0;
+
+color:#94a3b8;
+
+font-size:12px;
+
+padding:7px 3px;
+
+}
+
+nav button span{
+
+display:block;
+
+font-size:22px;
+
+margin-bottom:5px;
+
+}
+
+nav button.selected{
+
+color:#60a5fa;
+
+font-weight:bold;
 
 }
 
@@ -152,203 +238,281 @@ button:disabled { opacity: .6; }
 
 <header>
 
-  <h1>MIRA SHOP</h1>
+<h1>MIRA SHOP</h1>
 
-  <p>Discover. Sell. Connect.</p>
+<p>Discover. Sell. Connect.</p>
 
 </header>
 
-<div class="container">
+<main>
 
-  <h2>Sell Your Product</h2>
+<section id="home" class="active">
 
-  <p>Fill in the information below to submit your product.</p>
+<h2>Welcome to Mira Shop</h2>
 
-  <div class="form">
+<p>Discover products from sellers worldwide.</p>
 
-    <form id="productForm">
+<input id="search" placeholder="Search products..." oninput="showProducts()">
 
-      <label>Seller Name</label>
+<div id="homeProducts">No products yet.</div>
 
-      <input id="seller" placeholder="Your name" required>
+</section>
 
-      <label>Product Name</label>
+<section id="searchPage">
 
-      <input id="name" placeholder="What are you selling?" required>
+<h2>Search Products</h2>
 
-      <label>Product Price</label>
+<input id="search2" placeholder="Search products..." oninput="showProducts()">
 
-      <input id="price" type="number" min="0"
+<div id="searchProducts">No products yet.</div>
 
-        placeholder="Price" required>
+</section>
 
-      <label>Product Description</label>
+<section id="sell">
 
-      <textarea id="description"
+<h2>Sell Your Product</h2>
 
-        placeholder="Describe your product, condition, features..."
+<p>Enter your product details below.</p>
 
-        required></textarea>
+<div class="form">
 
-      <label>Contact Information</label>
+<form id="form">
 
-      <input id="phone" type="tel"
+<label>Seller Name</label>
 
-        placeholder="Phone or WhatsApp number" required>
+<input id="seller" placeholder="Your name" required>
 
-      <label>Product Location</label>
+<label>Product Name</label>
 
-      <input id="location"
+<input id="name" placeholder="Product name" required>
 
-        placeholder="City and country" required>
+<label>Price</label>
 
-      <label>Product Photo</label>
+<input id="price" type="number" min="0" placeholder="Product price" required>
 
-      <input id="photo" type="file"
+<label>Description</label>
 
-        accept="image/*" required>
+<textarea id="description" placeholder="Describe your product..." required></textarea>
 
-      <img id="preview">
+<label>Phone / WhatsApp</label>
 
-      <button type="submit">Submit Product</button>
+<input id="phone" type="tel" placeholder="Contact number" required>
 
-    </form>
+<label>Location</label>
 
-  </div>
+<input id="location" placeholder="City and country" required>
 
-  <h2>Product Preview</h2>
+<label>Product Photo</label>
 
-  <div id="products">
+<input id="photo" type="file" accept="image/*" required>
 
-    <p>No products submitted yet.</p>
+<button class="action" type="submit">Upload Product</button>
 
-  </div>
+</form>
 
 </div>
 
+</section>
+
+<section id="favorites">
+
+<h2>My Favorites</h2>
+
+<div id="favoriteProducts">No favorites yet.</div>
+
+</section>
+
+<section id="profile">
+
+<h2>My Profile</h2>
+
+<div class="card">
+
+<h3>Welcome to Mira Shop</h3>
+
+<p>Discover products and connect with sellers.</p>
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="selected" onclick="go('home',this)">
+
+<span>⌂</span>Home</button>
+
+<button onclick="go('searchPage',this)">
+
+<span>⌕</span>Search</button>
+
+<button onclick="go('sell',this)">
+
+<span>＋</span>Sell</button>
+
+<button onclick="go('favorites',this)">
+
+<span>♡</span>Favorites</button>
+
+<button onclick="go('profile',this)">
+
+<span>♙</span>Profile</button>
+
+</nav>
+
 <script>
 
-const form = document.getElementById("productForm");
+let products=[];
 
-const photo = document.getElementById("photo");
+let favorites=[];
 
-const preview = document.getElementById("preview");
+function go(id,button){
 
-let imageData = "";
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
 
-photo.addEventListener("change", () => {
+document.getElementById(id).classList.add('active');
 
-  const file = photo.files[0];
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
 
-  if (!file) return;
+button.classList.add('selected');
 
-  if (file.size > 2 * 1024 * 1024) {
+if(id==='favorites')showFavorites();
 
-    alert("Please choose an image under 2 MB.");
+}
 
-    photo.value = "";
+function escapeText(value){
 
-    preview.style.display = "none";
+let div=document.createElement('div');
 
-    return;
+div.textContent=value;
 
-  }
+return div.innerHTML;
 
-  const reader = new FileReader();
+}
 
-  reader.onload = () => {
+function showProducts(){
 
-    imageData = reader.result;
+let query=(
 
-    preview.src = imageData;
+document.getElementById('search').value+
 
-    preview.style.display = "block";
+" "+document.getElementById('search2').value
 
-  };
+).toLowerCase();
 
-  reader.readAsDataURL(file);
+let results=products.filter(p=>
+
+p.name.toLowerCase().includes(query)
+
+);
+
+let html=results.map(p=>`
+
+<div class="card product">
+
+<img src="${p.image}" alt="Product">
+
+<h3>${escapeText(p.name)}</h3>
+
+<p class="price">${escapeText(p.price)}</p>
+
+<p>${escapeText(p.description)}</p>
+
+<p>Seller: ${escapeText(p.seller)}</p>
+
+<p>Location: ${escapeText(p.location)}</p>
+
+<button class="action" onclick="toggleFavorite(${p.id})">♡ Save Favorite</button>
+
+<a class="contact" href="https://wa.me/${p.phone.replace(/[^0-9]/g,'')}" target="_blank">Contact Seller</a>
+
+</div>
+
+`).join('');
+
+document.getElementById('homeProducts').innerHTML=html||"No products found.";
+
+document.getElementById('searchProducts').innerHTML=html||"No products found.";
+
+}
+
+function toggleFavorite(id){
+
+if(favorites.includes(id)){
+
+favorites=favorites.filter(x=>x!==id);
+
+}else{
+
+favorites.push(id);
+
+}
+
+showFavorites();
+
+}
+
+function showFavorites(){
+
+let items=products.filter(p=>favorites.includes(p.id));
+
+document.getElementById('favoriteProducts').innerHTML=
+
+items.map(p=>`<div class="card"><h3>${escapeText(p.name)}</h3><p class="price">${escapeText(p.price)}</p></div>`).join('')||"No favorites yet.";
+
+}
+
+document.getElementById('form').addEventListener('submit',function(e){
+
+e.preventDefault();
+
+let file=document.getElementById('photo').files[0];
+
+if(!file)return;
+
+if(file.size>2*1024*1024){
+
+alert("Image must be under 2 MB.");
+
+return;
+
+}
+
+let reader=new FileReader();
+
+reader.onload=function(){
+
+products.push({
+
+id:Date.now(),
+
+seller:document.getElementById('seller').value,
+
+name:document.getElementById('name').value,
+
+price:document.getElementById('price').value,
+
+description:document.getElementById('description').value,
+
+phone:document.getElementById('phone').value,
+
+location:document.getElementById('location').value,
+
+image:reader.result
 
 });
 
-form.addEventListener("submit", (event) => {
+document.getElementById('form').reset();
 
-  event.preventDefault();
+showProducts();
 
-  const seller = document.getElementById("seller").value;
+alert("Product added successfully!");
 
-  const name = document.getElementById("name").value;
+};
 
-  const price = document.getElementById("price").value;
-
-  const description =
-
-    document.getElementById("description").value;
-
-  const phone = document.getElementById("phone").value;
-
-  const location = document.getElementById("location").value;
-
-  const card = document.createElement("div");
-
-  card.className = "product";
-
-  const img = document.createElement("img");
-
-  img.src = imageData;
-
-  img.alt = name;
-
-  card.appendChild(img);
-
-  const heading = document.createElement("h3");
-
-  heading.textContent = name;
-
-  card.appendChild(heading);
-
-  const details = [
-
-    "Seller: " + seller,
-
-    "Price: " + price,
-
-    "Description: " + description,
-
-    "Location: " + location,
-
-    "Contact: " + phone
-
-  ];
-
-  details.forEach(text => {
-
-    const p = document.createElement("p");
-
-    p.textContent = text;
-
-    card.appendChild(p);
-
-  });
-
-  const contact = document.createElement("a");
-
-  contact.className = "contact";
-
-  contact.textContent = "Contact Seller";
-
-  contact.href = "tel:" + phone;
-
-  card.appendChild(contact);
-
-  document.getElementById("products").prepend(card);
-
-  form.reset();
-
-  preview.style.display = "none";
-
-  imageData = "";
-
-  alert("Product added to this page!");
+reader.readAsDataURL(file);
 
 });
 
