@@ -1,76 +1,359 @@
-const filtered = products.filter(product => {
-return (
-(selectedCategory === "All" || product.category === selectedCategory) &&
-product.name.toLowerCase().includes(search)
-);
-});
 
-if (filtered.length === 0) {
-container.innerHTML = "<p>No products found.</p>";
-return;
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mira Shop</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+
+  background: #f4f5f8;
+
+  color: #222;
+
 }
 
-filtered.forEach(product => {
-const index = products.indexOf(product);
+header {
 
-container.innerHTML += 
-<div class="card">
-<img src="${product.image}" alt="${product.name}">
-<h3>${product.name}</h3>
-<p class="price">${product.price.toLocaleString()} ETB</p>
-<button onclick="addToCart(${index})">Add to Cart</button>
+  background: #172554;
+
+  color: white;
+
+  padding: 24px 15px;
+
+  text-align: center;
+
+}
+
+header h1 { margin: 0; }
+
+.container {
+
+  max-width: 650px;
+
+  margin: 25px auto;
+
+  padding: 20px;
+
+}
+
+.form {
+
+  background: white;
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+}
+
+input, textarea, button {
+
+  width: 100%;
+
+  padding: 13px;
+
+  margin: 9px 0;
+
+  border: 1px solid #ccc;
+
+  border-radius: 7px;
+
+  font-size: 16px;
+
+}
+
+textarea { min-height: 100px; }
+
+button {
+
+  background: #172554;
+
+  color: white;
+
+  border: none;
+
+  font-weight: bold;
+
+}
+
+button:disabled { opacity: .6; }
+
+#preview {
+
+  max-width: 100%;
+
+  max-height: 220px;
+
+  display: none;
+
+  margin: 10px auto;
+
+}
+
+.product {
+
+  background: white;
+
+  margin-top: 15px;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+}
+
+.product img {
+
+  width: 100%;
+
+  max-height: 250px;
+
+  object-fit: contain;
+
+}
+
+.contact {
+
+  display: inline-block;
+
+  background: #15803d;
+
+  color: white;
+
+  text-decoration: none;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>MIRA SHOP</h1>
+
+  <p>Discover. Sell. Connect.</p>
+
+</header>
+
+<div class="container">
+
+  <h2>Sell Your Product</h2>
+
+  <p>Fill in the information below to submit your product.</p>
+
+  <div class="form">
+
+    <form id="productForm">
+
+      <label>Seller Name</label>
+
+      <input id="seller" placeholder="Your name" required>
+
+      <label>Product Name</label>
+
+      <input id="name" placeholder="What are you selling?" required>
+
+      <label>Product Price</label>
+
+      <input id="price" type="number" min="0"
+
+        placeholder="Price" required>
+
+      <label>Product Description</label>
+
+      <textarea id="description"
+
+        placeholder="Describe your product, condition, features..."
+
+        required></textarea>
+
+      <label>Contact Information</label>
+
+      <input id="phone" type="tel"
+
+        placeholder="Phone or WhatsApp number" required>
+
+      <label>Product Location</label>
+
+      <input id="location"
+
+        placeholder="City and country" required>
+
+      <label>Product Photo</label>
+
+      <input id="photo" type="file"
+
+        accept="image/*" required>
+
+      <img id="preview">
+
+      <button type="submit">Submit Product</button>
+
+    </form>
+
+  </div>
+
+  <h2>Product Preview</h2>
+
+  <div id="products">
+
+    <p>No products submitted yet.</p>
+
+  </div>
+
 </div>
-;
+
+<script>
+
+const form = document.getElementById("productForm");
+
+const photo = document.getElementById("photo");
+
+const preview = document.getElementById("preview");
+
+let imageData = "";
+
+photo.addEventListener("change", () => {
+
+  const file = photo.files[0];
+
+  if (!file) return;
+
+  if (file.size > 2 * 1024 * 1024) {
+
+    alert("Please choose an image under 2 MB.");
+
+    photo.value = "";
+
+    preview.style.display = "none";
+
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+
+    imageData = reader.result;
+
+    preview.src = imageData;
+
+    preview.style.display = "block";
+
+  };
+
+  reader.readAsDataURL(file);
+
 });
-}
 
-function setCategory(category) {
-selectedCategory = category;
-renderProducts();
-}
+form.addEventListener("submit", (event) => {
 
-function addToCart(index) {
-cart.push(products[index]);
-document.getElementById("count").textContent = cart.length;
-showCart();
-}
+  event.preventDefault();
 
-function showCart() {
-const container = document.getElementById("cart-items");
+  const seller = document.getElementById("seller").value;
 
-if (cart.length === 0) {
-container.innerHTML = "Your cart is empty.";
-return;
-}
+  const name = document.getElementById("name").value;
 
-let total = 0;
-container.innerHTML = "";
+  const price = document.getElementById("price").value;
 
-cart.forEach((item, index) => {
-total += item.price;
+  const description =
 
-container.innerHTML += 
-<p>
-${item.name} - ${item.price.toLocaleString()} ETB
-<button onclick="removeItem(${index})">Remove</button>
-</p>
-;
+    document.getElementById("description").value;
+
+  const phone = document.getElementById("phone").value;
+
+  const location = document.getElementById("location").value;
+
+  const card = document.createElement("div");
+
+  card.className = "product";
+
+  const img = document.createElement("img");
+
+  img.src = imageData;
+
+  img.alt = name;
+
+  card.appendChild(img);
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = name;
+
+  card.appendChild(heading);
+
+  const details = [
+
+    "Seller: " + seller,
+
+    "Price: " + price,
+
+    "Description: " + description,
+
+    "Location: " + location,
+
+    "Contact: " + phone
+
+  ];
+
+  details.forEach(text => {
+
+    const p = document.createElement("p");
+
+    p.textContent = text;
+
+    card.appendChild(p);
+
+  });
+
+  const contact = document.createElement("a");
+
+  contact.className = "contact";
+
+  contact.textContent = "Contact Seller";
+
+  contact.href = "tel:" + phone;
+
+  card.appendChild(contact);
+
+  document.getElementById("products").prepend(card);
+
+  form.reset();
+
+  preview.style.display = "none";
+
+  imageData = "";
+
+  alert("Product added to this page!");
+
 });
 
-container.innerHTML += 
-<h3>Total: ${total.toLocaleString()} ETB</h3>
-;
-}
-
-function removeItem(index) {
-cart.splice(index, 1);
-document.getElementById("count").textContent = cart.length;
-showCart();
-}
-
-renderProducts();
 </script>
 
 </body>
+
 </html>
-  
